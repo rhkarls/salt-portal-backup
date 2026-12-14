@@ -5,12 +5,12 @@
 
 -----
 
-Backup projects, stations, calibrations, and measurements from the Fathom Scientific Salt Portal to a SQLite database.
+Backup projects, stations, calibrations, and measurements from the Fathom Scientific WIT/Salt Portal to a SQLite database.
 
 Backups serve as data security, offline access, and can be useful for creating custom reports and meta analysis of salt dilution measurements.
 
 Disclaimer: This project is not affiliated, associated, authorized, endorsed by, or in any way 
-connected with Fathom Scientific Ltd, the provider of the Salt Portal.
+connected with Fathom Scientific Ltd, the provider of the WIT/Salt Portal.
 
 :exclamation: This package is at an early stage of development, the API and database schema are likely to change. Feedback and PRs welcome
 
@@ -60,13 +60,12 @@ from salt_portal_backup import run_backup
 # backup will be stored in the user home directory
 # with name salt_portal_yyyymmdd_hhmmss.db where yyyymmdd_hhmmss
 # is the current date and time
-run_backup(username='myusername', password='mypassword')
+run_backup(username="myusername", password="mypassword")
 
 # provide location for the backup adding database_path keyword
 # example below will create the my_backup.db database in the current
 # working directory of the python session
-run_backup(username='myusername', password='mypassword', 
-           database_path='my_backup.db')
+run_backup(username="myusername", password="mypassword", database_path="my_backup.db")
 ```
 
 ### Usage as CLI
