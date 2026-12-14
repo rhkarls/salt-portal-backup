@@ -157,8 +157,15 @@ def get_station_calibrations(
                 # To compare the two we need to compare using UTC for both
                 # The row strings in the html contains a timezone string like CET, CEST which is not standard and harder to convert reliably
                 # The header row does seem to contain the timezone string in a more standard format
-                html_calib_datetime, html_calib_datetime_tz = parse_dt_with_tz(html_calib_datetime)
-                html_calib_datetime_utc = pd.to_datetime(html_calib_datetime).tz_localize(tz_name_station).tz_convert("UTC").strftime("%Y-%m-%d %H:%M")
+                html_calib_datetime, html_calib_datetime_tz = parse_dt_with_tz(
+                    html_calib_datetime
+                )
+                html_calib_datetime_utc = (
+                    pd.to_datetime(html_calib_datetime)
+                    .tz_localize(tz_name_station)
+                    .tz_convert("UTC")
+                    .strftime("%Y-%m-%d %H:%M")
+                )
 
                 table_calib_datetime = calibrations.loc[i_row, "Date of Calibration"][
                     : len(html_calib_datetime)
@@ -249,6 +256,8 @@ def parse_dt_with_tz(s: str):
     """
     # Split into date/time part and timezone part by last whitespace
     dt_part, tz_str = s.rsplit(" ", 1)
-    naive_dt_str = datetime.strptime(dt_part, "%Y-%m-%d %H:%M").strftime("%Y-%m-%d %H:%M")
+    naive_dt_str = datetime.strptime(dt_part, "%Y-%m-%d %H:%M").strftime(
+        "%Y-%m-%d %H:%M"
+    )
 
     return naive_dt_str, tz_str

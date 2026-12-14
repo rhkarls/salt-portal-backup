@@ -1,5 +1,10 @@
 # Changelog
 
+[0.2.3] - unreleased
+- Update to support WIT 1.6
+- Support python 3.15
+- Note that the web interface as change and rebranded fully to WIT instead of Salt Portal
+
 [0.2.2] - 2026-09-24
 - Update to support salt portal 1.5.0
 - Update dependencies
