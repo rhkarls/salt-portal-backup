@@ -38,7 +38,7 @@ from .web_scraping import (
     login_salt_portal,
 )
 
-SUPPORTED_SP_VERSION = "1.5.0"
+SUPPORTED_SP_VERSION = "1.6"
 
 DESC_WIDTH = 34
 
@@ -79,9 +79,9 @@ def run_backup(username: str, password: str, database_path: str | Path | None = 
         html_sidenav = html_main_page.find("div", class_="wh-sidenav-content")
         if html_sidenav is None:
             raise Exception("Login failed: authenticated page not detected")
-        full_version_tag = html_sidenav.find("p", string=re.compile("Salt Portal "))
+        full_version_tag = html_sidenav.find("p", string=re.compile("WIT "))
         try:
-            sp_semver = full_version_tag.text.strip().removeprefix("Salt Portal ")
+            sp_semver = full_version_tag.text.strip().removeprefix("WIT ")
         except AttributeError:
             sp_semver = (
                 ""  # empty string instead of None, else it fails on db insert later
@@ -89,8 +89,8 @@ def run_backup(username: str, password: str, database_path: str | Path | None = 
 
         if sp_semver == "":
             warnings.warn(
-                "Unable to parse Salt Portal version number.\n"
-                "This may indicate authentication issues or that the Salt Portal website "
+                "Unable to parse WIT/Salt Portal version number.\n"
+                "This may indicate authentication issues or that the WIT/Salt Portal website "
                 "has changed. Please report at https://github.com/rhkarls/salt-portal-backup/issues "
                 "if backup does not work.",
                 stacklevel=2,
@@ -98,9 +98,9 @@ def run_backup(username: str, password: str, database_path: str | Path | None = 
         elif sp_semver != SUPPORTED_SP_VERSION:
             warnings.warn(
                 f"The current version of Salt Portal Backup that you are using (package version {spb_version}), is not "
-                f"tested against the Salt Portal version that is currently live on the interweb ({sp_semver}). This may cause issues "
+                f"tested against the WIT/Salt Portal version that is currently live on the interweb ({sp_semver}). This may cause issues "
                 f"with the backup, as the data schema may change. Supported "
-                f"Salt Portal version is {SUPPORTED_SP_VERSION}."
+                f"WIT/Salt Portal version is {SUPPORTED_SP_VERSION}."
                 f"\n\nPlease check for updates of the Salt Portal Backup package, "
                 f"and if no updates are available please submit an issue at https://github.com/rhkarls/salt-portal-backup/issues "
                 f"and include the versions printed in this message.",
